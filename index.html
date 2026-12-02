@@ -32,18 +32,21 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-normal);
+      overflow-y: auto;
+    }
+
+    .layout-wrapper {
       display: flex;
       min-height: 100vh;
+      width: 100%;
     }
 
     /* Sidebar Navigation */
     .sidebar {
-      width: 250px;
+      width: 240px;
       background-color: var(--bg-sidebar);
       border-right: 1px solid var(--border-subtle);
       padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
       flex-shrink: 0;
     }
 
@@ -100,7 +103,7 @@
     /* Main Scrolling Content */
     .main-content {
       flex: 1;
-      padding: 40px 50px;
+      padding: 40px 48px 140px 48px;
       max-width: 960px;
     }
 
@@ -261,9 +264,8 @@
       text-decoration: underline;
     }
 
-    /* Clean stacking on narrow screens so nothing gets squished */
     @media (max-width: 650px) {
-      body {
+      .layout-wrapper {
         flex-direction: column;
       }
       .sidebar {
@@ -272,113 +274,110 @@
         border-bottom: 1px solid var(--border-subtle);
       }
       .main-content {
-        padding: 24px;
+        padding: 24px 24px 120px 24px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Left Sidebar Navigation -->
-  <aside class="sidebar">
-    <div class="portal-brand">
-      <div class="brand-badge">CH</div>
-      <div>
-        <h2>CH Team Docs</h2>
-        <small style="color: var(--text-muted); font-size: 12px;">Developer Portal</small>
-      </div>
-    </div>
-
-    <div class="nav-label">Application</div>
-    <a href="#about-bot" class="nav-link active">About the Bot</a>
-    <a href="#invite-portal" class="nav-link">Invite Republic of Chile</a>
-
-    <div class="nav-label">Organization</div>
-    <a href="#about-us" class="nav-link">About Us — The CH Team</a>
-    <a href="#legal" class="nav-link">Terms & Privacy Policy</a>
-  </aside>
-
-  <!-- Main Scrolling Content -->
-  <main class="main-content">
-
-    <header class="doc-header">
-      <div class="tag-row">
-        <span class="tag beta">PUBLIC BETA</span>
-        <span class="tag">MOCK GOVERNMENT</span>
-        <span class="tag">DISCORD APPLICATION</span>
-      </div>
-      <h1>The Republic of Chile</h1>
-      <p class="subtitle">
-        Official developer documentation, application overview, and team portal maintained by the Corporate Headquarters (CH) Team.
-      </p>
-    </header>
-
-    <!-- Section 1: About the Bot -->
-    <section id="about-bot" class="doc-section">
-      <h2>1. About the Bot</h2>
-      <p>
-        <strong>The Republic of Chile</strong> is a specialized Discord bot built for mock government simulations, legislative roleplay, and community governance.
-      </p>
-
-      <div class="info-card">
-        <div class="meta-grid">
-          <div class="meta-item">
-            <span>Application Name</span>
-            <strong>The Republic of Chile</strong>
-          </div>
-          <div class="meta-item">
-            <span>Application Created</span>
-            <strong>September 29</strong>
-          </div>
-          <div class="meta-item">
-            <span>Development Platform</span>
-            <strong>Kite (Migrated from BotGhost)</strong>
-          </div>
-          <div class="meta-item">
-            <span>Managing Team</span>
-            <strong>CH Team (Corporate Headquarters)</strong>
-          </div>
+  <div class="layout-wrapper">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="portal-brand">
+        <div class="brand-badge">CH</div>
+        <div>
+          <h2>CH Team Docs</h2>
+          <small style="color: var(--text-muted); font-size: 12px;">Developer Portal</small>
         </div>
       </div>
 
-      <div class="callout">
-        <strong>Current Beta Note:</strong> Core command workflows are currently being rebuilt on Kite after migrating away from BotGhost paywalls. Server administrators can invite the bot now to reserve early beta access.
-      </div>
-    </section>
+      <div class="nav-label">Application</div>
+      <a href="#about-bot" class="nav-link active">About the Bot</a>
+      <a href="#invite-portal" class="nav-link">Invite Republic of Chile</a>
 
-    <!-- Section 2: Invite Republic of Chile -->
-    <section id="invite-portal" class="doc-section">
-      <h2>2. Invite Republic of Chile</h2>
-      <p>
-        Use our official gateway website to add <strong>The Republic of Chile</strong> to your Discord server, access the support server, or log in to apply for the development team.
-      </p>
+      <div class="nav-label">Organization</div>
+      <a href="#about-us" class="nav-link">About Us — The CH Team</a>
+      <a href="#legal" class="nav-link">Terms & Privacy Policy</a>
+    </aside>
 
-      <div class="info-card">
-        <h3 style="color: var(--text-header); font-size: 16px; margin-bottom: 8px;">Official Invite & Team Portal</h3>
-        <p style="font-size: 14px; color: var(--text-muted);">
-          Inviting the bot to your Discord server is open to all server managers, while joining our team or support server requires signing in first.
+    <!-- Main Scrolling Content -->
+    <main class="main-content">
+
+      <header class="doc-header">
+        <div class="tag-row">
+          <span class="tag beta">PUBLIC BETA</span>
+          <span class="tag">MOCK GOVERNMENT</span>
+          <span class="tag">DISCORD APPLICATION</span>
+        </div>
+        <h1>The Republic of Chile</h1>
+        <p class="subtitle">
+          Official developer documentation, application overview, and team portal maintained by the Corporate Headquarters (CH) Team.
+        </p>
+      </header>
+
+      <!-- Section 1: About the Bot -->
+      <section id="about-bot" class="doc-section">
+        <h2>1. About the Bot</h2>
+        <p>
+          <strong>The Republic of Chile</strong> is a specialized Discord bot built for mock government simulations, legislative roleplay, and community governance.
         </p>
 
-        <div class="btn-group">
-          <a href="https://lovable.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Open Invite Portal
-          </a>
-          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            Join Our Team (Login Required)
-          </a>
+        <div class="info-card">
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span>Application Name</span>
+              <strong>The Republic of Chile</strong>
+            </div>
+            <div class="meta-item">
+              <span>Application Created</span>
+              <strong>September 29</strong>
+            </div>
+            <div class="meta-item">
+              <span>Development Platform</span>
+              <strong>Kite (Migrated from BotGhost)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Managing Team</span>
+              <strong>CH Team (Corporate Headquarters)</strong>
+            </div>
+          </div>
         </div>
 
-        <p class="login-notice">
-          * Note: Selecting <strong>Invite Bot</strong> without logging in will redirect you to sign in to authorize Discord permissions. Joining the CH Team requires logging in first.
+        <div class="callout">
+          <strong>Current Beta Note:</strong> Core command workflows are currently being rebuilt on Kite after migrating away from BotGhost paywalls. Server administrators can invite the bot now to reserve early beta access.
+        </div>
+      </section>
+
+      <!-- Section 2: Invite Republic of Chile -->
+      <section id="invite-portal" class="doc-section">
+        <h2>2. Invite Republic of Chile</h2>
+        <p>
+          Use our official gateway website to add <strong>The Republic of Chile</strong> to your Discord server, access the support server, or log in to apply for the development team.
         </p>
-      </div>
-    </section>
 
-    <!-- Section 3: About Us — The CH Team -->
-    <section id="about-us" class="doc-section">
-      <h2>3. About Us — The CH Team</h2>
-      <p>
-        The <strong>CH Team (Corporate Headquarters Team)</strong> is the official Discord Developer Portal organization behind <em>The Republic of Chile</em>.
-      </p>
+        <div class="info-card">
+          <h3 style="color: var(--text-header); font-size: 16px; margin-bottom: 8px;">Official Invite & Team Portal</h3>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            Inviting the bot to your Discord server is open to all server managers, while joining our team or support server requires signing in first.
+          </p>
 
-      <div class="info-card">
+          <div class="btn-group">
+            <a href="https://lovable.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open Invite Portal
+            </a>
+            <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Join Our Team (Login Required)
+            </a>
+          </div>
+
+          <p class="login-notice">
+            * Note: Selecting <strong>Invite Bot</strong> without logging in will redirect you to sign in to authorize Discord permissions. Joining the CH Team requires logging in first.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: About Us — The CH Team -->
+      <section id="about-us" class="doc-section">
+        <h2>3. About Us — The CH Team</h2>
+        <p>
