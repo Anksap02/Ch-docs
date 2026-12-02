@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,379 +6,117 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CH Team Developer Portal — The Republic of Chile</title>
   <style>
-    :root {
-      --bg-sidebar: #2b2d31;
-      --bg-main: #313338;
-      --bg-card: #1e1f22;
-      --bg-hover: #35373c;
-      --text-normal: #dbdee1;
-      --text-muted: #949ba4;
-      --text-header: #f2f3f5;
-      --accent-blurple: #5865f2;
-      --accent-blurple-hover: #4752c4;
-      --border-subtle: #3f4147;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'gg sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-normal);
-      overflow-y: auto;
-    }
-
-    .layout-wrapper {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    /* Sidebar Navigation */
-    .sidebar {
-      width: 240px;
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-subtle);
-      padding: 24px 16px;
-      flex-shrink: 0;
-    }
-
-    .portal-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-    }
-
-    .brand-badge {
-      background: var(--accent-blurple);
-      color: white;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-
-    .portal-brand h2 {
-      font-size: 15px;
-      color: var(--text-header);
-      font-weight: 700;
-    }
-
-    .nav-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      margin: 16px 0 8px 8px;
-    }
-
-    .nav-link {
-      display: block;
-      padding: 10px 12px;
-      color: var(--text-muted);
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 4px;
-      transition: 0.15s;
-    }
-
-    .nav-link:hover, .nav-link.active {
-      background-color: var(--bg-hover);
-      color: var(--text-header);
-    }
-
-    /* Main Scrolling Content */
-    .main-content {
-      flex: 1;
-      padding: 40px 48px 140px 48px;
-      max-width: 960px;
-    }
-
-    .doc-header {
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background-color: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .tag.beta {
-      background-color: rgba(88, 101, 242, 0.15);
-      color: #8ea1e1;
-      border-color: var(--accent-blurple);
-    }
-
-    h1 {
-      font-size: 32px;
-      color: var(--text-header);
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .doc-section {
-      margin-bottom: 52px;
-      scroll-margin-top: 24px;
-    }
-
-    .doc-section h2 {
-      font-size: 22px;
-      color: var(--text-header);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .doc-section p {
-      line-height: 1.6;
-      margin-bottom: 16px;
-      font-size: 15px;
-    }
-
-    .info-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .meta-item span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .meta-item strong {
-      color: var(--text-header);
-      font-size: 14px;
-    }
-
-    .callout {
-      background-color: rgba(88, 101, 242, 0.1);
-      border-left: 4px solid var(--accent-blurple);
-      padding: 16px;
-      border-radius: 4px;
-      margin: 16px 0;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .btn {
-      padding: 10px 18px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-      transition: 0.15s;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-blurple);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-blurple-hover);
-    }
-
-    .btn-secondary {
-      background-color: #4e5058;
-      color: white;
-    }
-
-    .btn-secondary:hover {
-      background-color: #6d6f78;
-    }
-
-    .login-notice {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 12px;
-    }
-
-    .legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 8px;
-    }
-
-    .legal-links a {
-      color: #00a8fc;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .legal-links a:hover {
-      text-decoration: underline;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #313338; color: #dbdee1; line-height: 1.6; }
+    .wrapper { display: flex; min-height: 100vh; }
+    .sidebar { width: 240px; background: #2b2d31; border-right: 1px solid #3f4147; padding: 24px 16px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #3f4147; margin-bottom: 18px; }
+    .badge { background: #5865f2; color: #fff; font-weight: 800; padding: 6px 10px; border-radius: 6px; font-size: 14px; }
+    .brand h2 { font-size: 15px; color: #f2f3f5; }
+    .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #949ba4; margin: 14px 0 6px 8px; }
+    .nav { display: block; padding: 10px 12px; color: #949ba4; text-decoration: none; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
+    .nav:hover { background: #35373c; color: #f2f3f5; }
+    .content { flex: 1; padding: 40px 48px 160px 48px; max-width: 920px; }
+    .header { border-bottom: 1px solid #3f4147; padding-bottom: 20px; margin-bottom: 30px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: #1e1f22; color: #949ba4; border: 1px solid #3f4147; margin-right: 6px; margin-bottom: 10px; }
+    .tag.beta { background: rgba(88,101,242,0.15); color: #8ea1e1; border-color: #5865f2; }
+    h1 { font-size: 30px; color: #f2f3f5; margin-bottom: 6px; }
+    .sub { color: #949ba4; font-size: 15px; }
+    section { margin-bottom: 48px; scroll-margin-top: 20px; }
+    h2 { font-size: 21px; color: #f2f3f5; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #3f4147; }
+    p { margin-bottom: 14px; font-size: 15px; }
+    .card { background: #1e1f22; border: 1px solid #3f4147; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .meta span { display: block; font-size: 11px; text-transform: uppercase; color: #949ba4; font-weight: 700; }
+    .meta strong { color: #f2f3f5; font-size: 14px; }
+    .callout { background: rgba(88,101,242,0.1); border-left: 4px solid #5865f2; padding: 14px; border-radius: 4px; font-size: 14px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .btn { padding: 10px 18px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; }
+    .primary { background: #5865f2; color: #fff; }
+    .secondary { background: #4e5058; color: #fff; }
+    .note { font-size: 13px; color: #949ba4; margin-top: 12px; }
+    .links a { display: inline-block; color: #00a8fc; text-decoration: none; font-size: 15px; margin-right: 20px; margin-bottom: 8px; }
     @media (max-width: 650px) {
-      .layout-wrapper {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-      .main-content {
-        padding: 24px 24px 120px 24px;
-      }
+      .wrapper { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #3f4147; }
+      .content { padding: 24px 24px 140px 24px; }
     }
   </style>
 </head>
 <body>
-
-  <div class="layout-wrapper">
-    <!-- Left Sidebar Navigation -->
+  <div class="wrapper">
     <aside class="sidebar">
-      <div class="portal-brand">
-        <div class="brand-badge">CH</div>
-        <div>
-          <h2>CH Team Docs</h2>
-          <small style="color: var(--text-muted); font-size: 12px;">Developer Portal</small>
-        </div>
+      <div class="brand">
+        <div class="badge">CH</div>
+        <div><h2>CH Team Docs</h2><small style="color:#949ba4;font-size:12px;">Developer Portal</small></div>
       </div>
-
-      <div class="nav-label">Application</div>
-      <a href="#about-bot" class="nav-link active">About the Bot</a>
-      <a href="#invite-portal" class="nav-link">Invite Republic of Chile</a>
-
-      <div class="nav-label">Organization</div>
-      <a href="#about-us" class="nav-link">About Us — The CH Team</a>
-      <a href="#legal" class="nav-link">Terms & Privacy Policy</a>
+      <div class="label">Application</div>
+      <a href="#about-bot" class="nav">About the Bot</a>
+      <a href="#invite-portal" class="nav">Invite Republic of Chile</a>
+      <div class="label">Organization</div>
+      <a href="#about-us" class="nav">About Us — The CH Team</a>
+      <a href="#legal" class="nav">Terms & Privacy Policy</a>
     </aside>
 
-    <!-- Main Scrolling Content -->
-    <main class="main-content">
-
-      <header class="doc-header">
-        <div class="tag-row">
-          <span class="tag beta">PUBLIC BETA</span>
-          <span class="tag">MOCK GOVERNMENT</span>
-          <span class="tag">DISCORD APPLICATION</span>
-        </div>
+    <main class="content">
+      <header class="header">
+        <span class="tag beta">PUBLIC BETA</span>
+        <span class="tag">MOCK GOVERNMENT</span>
+        <span class="tag">DISCORD APPLICATION</span>
         <h1>The Republic of Chile</h1>
-        <p class="subtitle">
-          Official developer documentation, application overview, and team portal maintained by the Corporate Headquarters (CH) Team.
-        </p>
+        <p class="sub">Official developer documentation, application overview, and team portal maintained by the Corporate Headquarters (CH) Team.</p>
       </header>
 
-      <!-- Section 1: About the Bot -->
-      <section id="about-bot" class="doc-section">
+      <section id="about-bot">
         <h2>1. About the Bot</h2>
-        <p>
-          <strong>The Republic of Chile</strong> is a specialized Discord bot built for mock government simulations, legislative roleplay, and community governance.
-        </p>
-
-        <div class="info-card">
-          <div class="meta-grid">
-            <div class="meta-item">
-              <span>Application Name</span>
-              <strong>The Republic of Chile</strong>
-            </div>
-            <div class="meta-item">
-              <span>Application Created</span>
-              <strong>September 29</strong>
-            </div>
-            <div class="meta-item">
-              <span>Development Platform</span>
-              <strong>Kite (Migrated from BotGhost)</strong>
-            </div>
-            <div class="meta-item">
-              <span>Managing Team</span>
-              <strong>CH Team (Corporate Headquarters)</strong>
-            </div>
+        <p><strong>The Republic of Chile</strong> is a specialized Discord bot built for mock government simulations, legislative roleplay, and community governance.</p>
+        <div class="card">
+          <div class="grid">
+            <div class="meta"><span>Application Name</span><strong>The Republic of Chile</strong></div>
+            <div class="meta"><span>Application Created</span><strong>September 29</strong></div>
+            <div class="meta"><span>Development Platform</span><strong>Kite (Migrated from BotGhost)</strong></div>
+            <div class="meta"><span>Managing Team</span><strong>CH Team (Corporate Headquarters)</strong></div>
           </div>
         </div>
-
-        <div class="callout">
-          <strong>Current Beta Note:</strong> Core command workflows are currently being rebuilt on Kite after migrating away from BotGhost paywalls. Server administrators can invite the bot now to reserve early beta access.
-        </div>
+        <div class="callout"><strong>Current Beta Note:</strong> Core command workflows are currently being rebuilt on Kite after migrating away from BotGhost paywalls. Server administrators can invite the bot now to reserve early beta access.</div>
       </section>
 
-      <!-- Section 2: Invite Republic of Chile -->
-      <section id="invite-portal" class="doc-section">
+      <section id="invite-portal">
         <h2>2. Invite Republic of Chile</h2>
-        <p>
-          Use our official gateway website to add <strong>The Republic of Chile</strong> to your Discord server, access the support server, or log in to apply for the development team.
-        </p>
-
-        <div class="info-card">
-          <h3 style="color: var(--text-header); font-size: 16px; margin-bottom: 8px;">Official Invite & Team Portal</h3>
-          <p style="font-size: 14px; color: var(--text-muted);">
-            Inviting the bot to your Discord server is open to all server managers, while joining our team or support server requires signing in first.
-          </p>
-
-          <div class="btn-group">
-            <a href="https://lovable.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Open Invite Portal
-            </a>
-            <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Join Our Team (Login Required)
-            </a>
+        <p>Use our official gateway website to add <strong>The Republic of Chile</strong> to your Discord server, access the support server, or log in to apply for the development team.</p>
+        <div class="card">
+          <div class="btns">
+            <a href="https://lovable.app" target="_blank" rel="noopener noreferrer" class="btn primary">Open Invite Portal</a>
+            <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn secondary">Join Our Team (Login Required)</a>
           </div>
-
-          <p class="login-notice">
-            * Note: Selecting <strong>Invite Bot</strong> without logging in will redirect you to sign in to authorize Discord permissions. Joining the CH Team requires logging in first.
-          </p>
+          <p class="note">* Note: Selecting <strong>Invite Bot</strong> without logging in will redirect you to sign in to authorize Discord permissions. Joining the CH Team requires logging in first.</p>
         </div>
       </section>
 
-      <!-- Section 3: About Us — The CH Team -->
-      <section id="about-us" class="doc-section">
+      <section id="about-us">
         <h2>3. About Us — The CH Team</h2>
-        <p>
+        <p>The <strong>CH Team (Corporate Headquarters Team)</strong> is the official Discord Developer Portal organization behind <em>The Republic of Chile</em>.</p>
+        <div class="card">
+          <div class="grid" style="margin-bottom:14px;">
+            <div class="meta"><span>Organization Name</span><strong>CH Team (Corporate Headquarters Team)</strong></div>
+            <div class="meta"><span>Team Founded</span><strong>October 28</strong></div>
+            <div class="meta"><span>Original Creator</span><strong>AngelGTP (September 29)</strong></div>
+          </div>
+          <p style="font-size:14px;"><strong>Official History:</strong> Originally created on September 29 as a singing bot by AngelGTP, the project was revived and officially rebranded to <strong>The Republic of Chile</strong> on October 28—transitioning from its original Countryball logo to the official flag of Chile and establishing the CH Team.</p>
+          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn secondary">Visit Official CH Team Website</a>
+        </div>
+      </section>
+
+      <section id="legal">
+        <h2>4. Terms of Service & Privacy Policy</h2>
+        <p>By inviting <strong>The Republic of Chile</strong> to your Discord server or logging into the CH Team portal, you agree to our official governance and data policies.</p>
+        <div class="card links">
+          <a href="https://notion.site" target="_blank" rel="noopener noreferrer">📄 Terms of Service — Republic of Chile</a>
+          <a href="https://notion.site" target="_blank" rel="noopener noreferrer">🔒 Privacy Policy — Republic of Chile</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
